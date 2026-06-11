@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Model Canvas Builder</title>
+  <meta name="description" content="Business Model Canvas Builder interaktif dengan guided input, visual canvas, insight, dan export PDF, PNG, SVG, CSV, JSON, Markdown.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">B</div>
+      <div>
+        <strong>BMC Builder</strong>
+        <span>Business Model Canvas</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#builder">Builder</a>
+      <a href="#canvas">Canvas</a>
+      <a href="#insight">Insight</a>
+      <a href="#export">Export</a>
+    </nav>
+    <div class="theme-switcher no-print" aria-label="Pilih tema warna">
+      <button class="theme-dot active" data-theme="emerald" title="Emerald Green"></button>
+      <button class="theme-dot blue" data-theme="blue" title="Ocean Blue"></button>
+      <button class="theme-dot purple" data-theme="purple" title="Royal Purple"></button>
+      <button class="theme-dot gold" data-theme="gold" title="Amber Gold"></button>
+      <button class="theme-dot dark" data-theme="dark" title="Slate Dark"></button>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-light" id="seedBtn">Isi Contoh</button>
+      <button class="btn btn-main" onclick="window.print()">Export PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow">Strategic Business Tool</div>
+        <h1 class="hero-title">Business Model Canvas</h1>
+        <h2 class="hero-subtitle">Builder untuk Menyusun, Memvisualisasikan, dan Mengexport Model Bisnis</h2>
+        <p>
+          Susun BMC dengan urutan terarah: mulai dari pelanggan dan value, lalu channel, hubungan, revenue,
+          resource, aktivitas, partner, dan biaya. Hasilnya bisa divisualisasikan dan diexport ke PDF, PNG, SVG, CSV, JSON, dan Markdown.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-main" href="#builder">Mulai Isi BMC</a>
+          <a class="btn btn-soft" href="#canvas">Lihat Canvas</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <span>Completion Score</span>
+        <strong id="scoreHero">0%</strong>
+        <small>Diukur dari kelengkapan 9 blok BMC</small>
+        <div class="mini-stack">
+          <div>Guided Input</div>
+          <div>Visual Canvas</div>
+          <div>Multi-format Export</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Recommended Fill Order</div>
+          <h2>Urutan Pengisian BMC</h2>
+        </div>
+        <p>Urutan ini dimulai dari sisi pelanggan dan nilai, lalu dilanjutkan ke market access, revenue, operasional, partnership, dan biaya.</p>
+      </div>
+      <div class="order-grid" id="orderGrid"></div>
+    </section>
+
+    <section class="builder-layout" id="builder">
+      <aside class="panel side-panel no-print">
+        <div class="eyebrow">9 Blocks</div>
+        <h2>Pilih Blok</h2>
+        <div class="side-steps" id="sideSteps"></div>
+      </aside>
+
+      <section class="panel editor-panel">
+        <div class="editor-head">
+          <div>
+            <div class="eyebrow" id="stepNo">Step 1</div>
+            <h2 id="blockTitle">Customer Segments</h2>
+            <p id="blockDesc"></p>
+          </div>
+          <div class="score-pill"><span>Kelengkapan</span><strong id="scoreEditor">0%</strong></div>
+        </div>
+
+        <div class="prompt-box">
+          <h3>Pertanyaan panduan</h3>
+          <ul id="prompts"></ul>
+        </div>
+
+        <form id="bmcForm" class="form">
+          <label>
+            Poin Utama / Sticky Notes
+            <textarea id="notes" placeholder="Tulis satu poin per baris. Setiap baris akan menjadi sticky note di canvas."></textarea>
+          </label>
+
+          <div class="form-grid">
+            <label>
+              Asumsi Utama
+              <textarea id="assumption" placeholder="Apa asumsi terbesar yang harus diuji?"></textarea>
+            </label>
+            <label>
+              Bukti / Validasi
+              <textarea id="evidence" placeholder="Data, wawancara, eksperimen, atau bukti pendukung."></textarea>
+            </label>
+            <label>
+              Status
+              <select id="status">
+                <option>Ide</option>
+                <option>Perlu Validasi</option>
+                <option>Sedang Diuji</option>
+                <option>Tervalidasi</option>
+                <option>Final</option>
+              </select>
+            </label>
+            <label>
+              Risiko
+              <select id="risk">
+                <option>Rendah</option>
+                <option>Sedang</option>
+                <option>Tinggi</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-light" id="prevBtn">← Sebelumnya</button>
+            <button type="submit" class="btn btn-main">Simpan Blok</button>
+            <button type="button" class="btn btn-soft" id="nextBtn">Berikutnya →</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <section class="panel" id="canvas">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Visual Canvas</div>
+          <h2>Business Model Canvas</h2>
+        </div>
+        <div class="actions no-print">
+          <button class="btn btn-light" id="pngBtn">Download PNG</button>
+          <button class="btn btn-light" id="svgBtn">Download SVG</button>
+        </div>
+      </div>
+      <div class="bmc-canvas" id="canvasGrid"></div>
+    </section>
+
+    <section class="panel" id="insight">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Insight & Validation</div>
+          <h2>Analisis Kelengkapan dan Prioritas Validasi</h2>
+        </div>
+      </div>
+      <div class="insight-grid" id="insightCards"></div>
+      <div class="validation-list" id="validationList"></div>
+    </section>
+
+    <section class="panel" id="export">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Export Center</div>
+          <h2>Download BMC ke Berbagai Format</h2>
+        </div>
+      </div>
+      <div class="export-buttons">
+        <button class="btn btn-main" id="exportPng">Canvas PNG</button>
+        <button class="btn btn-light" id="exportSvg">Canvas SVG</button>
+        <button class="btn btn-light" id="exportCsv">Data CSV</button>
+        <button class="btn btn-light" id="exportJson">Backup JSON</button>
+        <button class="btn btn-light" id="exportMd">Ringkasan Markdown</button>
+        <button class="btn btn-danger" id="resetBtn">Reset Data</button>
+      </div>
+
+      <div class="import-box no-print">
+        <label>Import JSON Backup
+          <input type="file" id="importJson" accept=".json,application/json">
+        </label>
+      </div>
+
+      <div class="summary-box">
+        <div class="section-head small">
+          <div>
+            <div class="eyebrow">Narrative</div>
+            <h2>Ringkasan Naratif</h2>
+          </div>
+          <button class="btn btn-light no-print" id="copyBtn">Copy</button>
+        </div>
+        <textarea id="summaryText" class="summary-text" readonly></textarea>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Business Model Canvas Builder</strong>
+      <span>Muhammad Gilang Maulana Azka, S.M., M.M.</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
